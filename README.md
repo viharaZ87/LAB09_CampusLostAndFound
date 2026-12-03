@@ -1,56 +1,24 @@
-# Welcome to your Expo app 👋
+# CampusLostAndFound
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile Application Development — Practical Tutorial 09 (Cloud Databases in React Native)  
+Department of Statistics & Computer Science, University of Kelaniya
 
-## Get started
+## Overview
+**CampusLostAndFound** is an Expo React Native mobile application built using **Firebase Cloud Firestore**. It allows campus users to post, view, update, and delete lost and found item notices with real-time cloud synchronization across devices.
 
-1. Install dependencies
+## Technologies Used
+- **React Native (Expo & Expo Router)**
+- **TypeScript**
+- **Firebase JavaScript Modular Web SDK (`firebase`)**
+- **Cloud Firestore** (NoSQL Cloud Database with `onSnapshot` real-time listeners)
+- **Expo Vector Icons (`@expo/vector-icons`)**
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## What Was Built
+- **Firebase Integration (`config/firebaseConfig.ts`)**: Configured and initialized Firebase and Cloud Firestore using the Modular Web SDK.
+- **Firestore CRUD Service (`services/itemService.ts`)**: Implemented `addItem`, `subscribeToItems` (real-time `onSnapshot` listener), `updateItem`, `toggleItemStatus`, and `deleteItem` connected to the `lost_items` collection.
+- **Dashboard & Real-Time UI (`app/index.tsx`)**:
+  - Fixed summary header displaying live **Lost Items** and **Found Items** counts.
+  - Filter chips (**All**, **Lost**, **Found**) to filter notices dynamically.
+  - Scrollable real-time feed of lost/found cards with one-tap status toggling (**Mark as Found** / **Mark as Lost**), editing, and delete confirmation alerts.
+  - Slide-up modal supporting both **Post New Notice** and **Edit Notice**.
+- **Output Screenshots**: Saved in the `Output_Screens/` folder demonstrating the app UI and Cloud Firestore database updates.
